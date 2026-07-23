@@ -4,6 +4,14 @@ import { logger } from "./test-logger.js";
 
 const execAsync = promisify(exec);
 
+function getTestEnv(testSuiteId: string): NodeJS.ProcessEnv {
+  return {
+    ...process.env,
+    TEST_SUITE_ID: testSuiteId,
+    DIRECTUS_VERSION: process.env.DIRECTUS_VERSION || "11.15.1",
+  };
+}
+
 // Detectar qual comando do Docker Compose está disponível
 let dockerComposeCommand: string | null = null;
 
@@ -43,7 +51,8 @@ export async function setupTestEnvironment(testSuiteId: string): Promise<void> {
     logger.info("Starting Docker Compose...");
     const composeCmd = await getDockerComposeCommand();
     const { stdout, stderr } = await execAsync(
-      `TEST_SUITE_ID=${testSuiteId} DIRECTUS_VERSION=${process.env.DIRECTUS_VERSION || "11.15.1"} ${composeCmd} --env-file .env.test -f docker-compose.test.yml up -d directus`,
+      `${composeCmd} --env-file .env.test -f docker-compose.test.yml up -d directus`,
+      { env: getTestEnv(testSuiteId) },
     );
 
     if (stderr) logger.warn(`Docker Compose stderr: ${stderr}`);
@@ -77,7 +86,8 @@ export async function teardownTestEnvironment(
   try {
     const composeCmd = await getDockerComposeCommand();
     await execAsync(
-      `TEST_SUITE_ID=${testSuiteId} ${composeCmd} --env-file .env.test -f docker-compose.test.yml down -v`,
+      `${composeCmd} --env-file .env.test -f docker-compose.test.yml down -v`,
+      { env: getTestEnv(testSuiteId) },
     );
     logger.info("✓ Test environment teardown complete");
   } catch (error) {

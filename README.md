@@ -6,7 +6,7 @@
 
 [![npm version](https://img.shields.io/npm/v/directus-extension-push-notification)](https://www.npmjs.com/package/directus-extension-push-notification)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Directus](https://img.shields.io/badge/Directus-10.x%20%7C%2011.x-6644FF)](https://directus.io)
+[![Directus](https://img.shields.io/badge/Directus-10.x%20%7C%2011.x%20%7C%2012.x-6644FF)](https://directus.io)
 
 > ⚠️ **BETA VERSION WARNING**  
 > This extension is currently in **BETA**. While stable for testing and development, it's highly recommended to **backup your database** before installing or updating to any beta version. Breaking changes may occur between beta releases.
@@ -637,11 +637,21 @@ if (permission === "granted") {
 
 ## 📋 Requirements
 
-- **Directus**: 10.1.7 or higher recommended (tested on 11.15.1)
-- **Node.js**: 18+ recommended
+- **Directus**: 10.1.7 or higher recommended (tested on 11.15.1 and 12.1.1)
+- **Node.js**: 20+ recommended
 - **Valid VAPID key pair**: Generate with `npx web-push generate-vapid-keys`
 - **HTTPS**: Required in production (localhost exempt for development)
 - **Marketplace Trust**: Set `MARKETPLACE_TRUST=all` to install from Directus Marketplace (extension runs outside sandbox for full push notification support)
+
+### Directus v12 notes
+
+This extension is API-only (hooks and endpoints) with no custom Studio theme or interface code, so [v12 Studio/CSS breaking changes](https://directus.com/docs/releases/breaking-changes/version-12) do not affect it directly. Collections use native Directus field interfaces.
+
+When upgrading to Directus 12, be aware of these operational changes:
+
+- **License enforcement**: Directus 12 enforces tier limits. Instances above Core limits may have `/items` APIs restricted after the grace period, which would block push delivery and subscription management. See [Licensing](https://directus.com/docs/releases/breaking-changes/version-12#license-enforcement).
+- **Hardened Docker image** (v12.1.0+): The official image no longer includes `npm`/`npx` at runtime. Pre-install extensions in your image or mount them as volumes — runtime `npm install` inside the container will not work.
+- **Extension install**: Use a pre-built bundle (`dist/`) or marketplace install. Volume-mounting `dist/api.js`, `dist/app.js`, and `dist/service-worker.js` works as documented in the Docker test setup.
 
 ## 🔒 Security Best Practices
 

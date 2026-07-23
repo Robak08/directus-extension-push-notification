@@ -253,7 +253,7 @@ export default defineEndpoint(
       // Soft delete: marcar como inativa ao invés de deletar
       await itemsService.updateOne(sub.id, {
         is_active: false,
-        expires_at: new Date().toISOString(),
+        date_expires: new Date().toISOString(),
       });
 
       logger.info(

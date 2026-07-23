@@ -160,8 +160,21 @@ docker network prune -f
 
 Tests run with:
 
-- **Directus 11.13.4** (current version)
+- **Directus 12.1.1** (v12 compatibility)
+- **Directus 11.15.1** (previous baseline)
 - Compatible with Directus 10.1.7+
+
+For integration tests against a specific version:
+
+```bash
+DIRECTUS_TEST_VERSION=12.1.1 DIRECTUS_VERSION=12.1.1 pnpm vitest run tests/integration
+```
+
+### Directus v12 considerations
+
+- **No Studio/CSS changes required**: This extension has no theme, layout, or interface extensions. Native collection UIs inherit the v12 shell refresh from Directus core.
+- **License enforcement**: Push delivery depends on the Items API. Ensure your instance stays within Core tier limits or has a valid license. See [v12 breaking changes](https://directus.com/docs/releases/breaking-changes/version-12#license-enforcement).
+- **Hardened Docker** (v12.1.0+): Extensions must be pre-installed in the image or volume-mounted; `npm`/`npx` are not available in the runtime container.
 
 ## 🏗️ Project Structure
 
