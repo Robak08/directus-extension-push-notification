@@ -283,4 +283,47 @@ describe("PushNotificationClient", () => {
       }
     });
   });
+
+  describe("createBroadcast", () => {
+    it("deve POST para /items/notification_broadcast", async () => {
+      const responseBody = {
+        data: {
+          id: "broadcast-1",
+          title: "Test",
+          body: "Body",
+          target_type: "all",
+          channel: "push",
+          priority: "normal",
+          status: "processing",
+        },
+      };
+      const fetchFn = mockFetch(200, responseBody);
+      const client = new PushNotificationClient({
+        ...baseConfig,
+        token: "token",
+        fetch: fetchFn,
+      });
+
+      const result = await client.createBroadcast({
+        title: "Test",
+        body: "Body",
+        target_type: "all",
+        status: "processing",
+      });
+
+      expect(result).toEqual(responseBody);
+      expect(fetchFn).toHaveBeenCalledWith(
+        "https://directus.example.com/items/notification_broadcast",
+        expect.objectContaining({
+          method: "POST",
+          body: JSON.stringify({
+            title: "Test",
+            body: "Body",
+            target_type: "all",
+            status: "processing",
+          }),
+        }),
+      );
+    });
+  });
 });

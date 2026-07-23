@@ -56,9 +56,63 @@ export interface UserNotification {
   icon_url?: string;
   data?: Record<string, unknown>;
   translations?: NotificationTranslation[];
+  broadcast?: string;
   user_created?: string;
   date_created?: string;
   date_expires?: string;
+}
+
+// ─── Broadcast ─────────────────────────────────────────────────────────────
+
+export type BroadcastStatus = "draft" | "processing" | "completed" | "failed";
+export type BroadcastTargetType = "all" | "roles" | "users" | "filter";
+
+export interface BroadcastTranslation {
+  languages_code: string;
+  title: string;
+  body: string;
+}
+
+export interface NotificationBroadcast {
+  id: string;
+  title: string;
+  body: string;
+  target_type: BroadcastTargetType;
+  target_roles?: Array<{ directus_roles_id: string } | string>;
+  target_users?: Array<{ directus_users_id: string } | string>;
+  target_filter?: Record<string, unknown>;
+  channel: NotificationChannel;
+  priority: NotificationPriority;
+  icon?: string;
+  icon_url?: string;
+  action_url?: string;
+  data?: Record<string, unknown>;
+  status: BroadcastStatus;
+  total_users?: number;
+  total_created?: number;
+  total_failed?: number;
+  date_created?: string;
+  date_processed?: string;
+  date_expires?: string;
+  translations?: BroadcastTranslation[];
+}
+
+export interface CreateBroadcastRequest {
+  title: string;
+  body: string;
+  target_type: BroadcastTargetType;
+  target_roles?: Array<{ directus_roles_id: string } | string>;
+  target_users?: Array<{ directus_users_id: string } | string>;
+  target_filter?: Record<string, unknown>;
+  channel?: NotificationChannel;
+  priority?: NotificationPriority;
+  icon?: string;
+  icon_url?: string;
+  action_url?: string;
+  data?: Record<string, unknown>;
+  status?: BroadcastStatus;
+  date_expires?: string;
+  translations?: BroadcastTranslation[];
 }
 
 // ─── Delivery ────────────────────────────────────────────────────────────────
@@ -157,6 +211,10 @@ export interface SendNotificationResponse {
   deliveries_created?: number;
   dry_run?: boolean;
   error?: string;
+}
+
+export interface CreateBroadcastResponse {
+  data: NotificationBroadcast;
 }
 
 // ─── Client Config ───────────────────────────────────────────────────────────

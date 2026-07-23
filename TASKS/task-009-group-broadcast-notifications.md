@@ -1,6 +1,6 @@
 # Task 009 — Notificações em Grupo/Broadcast
 
-Status: pending
+Status: done
 Type: feature
 Assignee: TBD
 
@@ -342,21 +342,28 @@ src/
 
 ## Tasks
 
-- [ ] Escrever testes unitários para `resolveTargetUsers()`
-- [ ] Escrever testes de integração para fluxo completo
-- [ ] Criar coleção `notification_broadcast` em `db-configuration`
-- [ ] Criar coleção `notification_broadcast_translations`
-- [ ] Adicionar campo `broadcast_id` em `user_notification`
-- [ ] Configurar relações M2M para roles e users
-- [ ] Configurar interface `translations` no campo translations
-- [ ] Criar tipos TypeScript em `broadcast-processor/_types.ts`
-- [ ] Implementar hook `broadcast-processor/index.ts`
-- [ ] Implementar função `resolveTargetUsers()`
-- [ ] Integrar com `resolveTranslation()` do SDK
-- [ ] Adicionar logs estruturados para debugging
-- [ ] Rodar `pnpm validate` sem erros
-- [ ] Criar documentação no README sobre broadcast notifications
-- [ ] Adicionar exemplos de uso no CONTRIBUTING.md
+- [x] Escrever testes unitários para `resolveTargetUsers()`
+- [x] Escrever testes de integração para fluxo completo
+- [x] Criar coleção `notification_broadcast` em `db-configuration`
+- [x] Criar coleção `notification_broadcast_translations`
+- [x] Adicionar campo `broadcast` em `user_notification`
+- [x] Configurar relações M2M para roles e users
+- [x] Configurar interface `translations` no campo translations
+- [x] Criar tipos TypeScript em `broadcast-processor/_types.ts`
+- [x] Implementar hook `broadcast-processor/index.ts`
+- [x] Implementar função `resolveTargetUsers()`
+- [x] Integrar com `resolveTranslation()` do notification-trigger
+- [x] Adicionar logs estruturados para debugging
+- [x] Rodar `pnpm validate` sem erros
+- [x] Criar documentação no README sobre broadcast notifications
+- [x] Adicionar exemplos de uso no CONTRIBUTING.md
+
+## Implementation Summary
+
+- `notification_broadcast` template collection with translations, M2M targeting (roles/users), and status counters
+- `broadcast-processor` hook fans out to `user_notification` records with per-user i18n resolution
+- SDK: `NotificationBroadcast` types and `PushNotificationClient.createBroadcast()`
+- Tests: `tests/unit/resolve-target.test.ts`, `tests/integration/broadcast-flow.test.ts`, E2E schema assertions
 
 ## Considerações de Performance
 

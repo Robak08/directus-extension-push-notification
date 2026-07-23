@@ -13,6 +13,8 @@ import type {
   UnregisterSubscriptionResponse,
   SendNotificationRequest,
   SendNotificationResponse,
+  CreateBroadcastRequest,
+  CreateBroadcastResponse,
   PushSubscription,
 } from "./types.js";
 
@@ -137,6 +139,19 @@ export class PushNotificationClient {
     return this.request<SendNotificationResponse>(
       "POST",
       "/push-notification/send",
+      data,
+    );
+  }
+
+  /**
+   * Create a broadcast notification that fans out to multiple users.
+   */
+  async createBroadcast(
+    data: CreateBroadcastRequest,
+  ): Promise<CreateBroadcastResponse> {
+    return this.request<CreateBroadcastResponse>(
+      "POST",
+      "/items/notification_broadcast",
       data,
     );
   }

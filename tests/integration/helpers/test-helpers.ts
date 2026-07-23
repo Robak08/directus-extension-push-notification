@@ -49,6 +49,7 @@ export interface UserNotification {
   icon_url?: string;
   data?: Record<string, unknown>;
   translations?: NotificationTranslation[];
+  broadcast?: string;
   date_created: string;
 }
 
@@ -370,4 +371,78 @@ export async function getAdminUserId(testSuiteId?: string): Promise<string> {
 
   const data = response.data as { id: string };
   return data.id;
+}
+
+export interface NotificationBroadcast {
+  id: string;
+  title: string;
+  body: string;
+  target_type: "all" | "roles" | "users" | "filter";
+  channel: "push" | "email" | "sms" | "in_app";
+  priority: "low" | "normal" | "high" | "urgent";
+  status: "draft" | "processing" | "completed" | "failed";
+  total_users?: number;
+  total_created?: number;
+  total_failed?: number;
+  date_processed?: string;
+}
+
+/**
+ * Cria um notification_broadcast para testes
+ */
+export async function createNotificationBroadcast(
+  data: Record<string, unknown>,
+  testSuiteId?: string,
+): Promise<NotificationBroadcast> {
+  const response = await dockerHttpRequest(
+    "POST",
+    "/items/notification_broadcast",
+    data,
+    {
+      Authorization: `Bearer ${String(process.env.DIRECTUS_ACCESS_TOKEN)}`,
+    },
+    testSuiteId,
+  );
+
+  return response.data as NotificationBroadcast;
+}
+
+/**
+ * Busca um broadcast por ID
+ */
+export async function getBroadcastById(
+  broadcastId: string,
+  testSuiteId?: string,
+): Promise<NotificationBroadcast> {
+  const response = await dockerHttpRequest(
+    "GET",
+    `/items/notification_broadcast/${broadcastId}`,
+    undefined,
+    {
+      Authorization: `Bearer ${String(process.env.DIRECTUS_ACCESS_TOKEN)}`,
+    },
+    testSuiteId,
+  );
+
+  return response.data as NotificationBroadcast;
+}
+
+/**
+ * Busca user_notifications geradas por um broadcast
+ */
+export async function getBroadcastNotifications(
+  broadcastId: string,
+  testSuiteId?: string,
+): Promise<UserNotification[]> {
+  const response = await dockerHttpRequest(
+    "GET",
+    `/items/user_notification?filter[broadcast][_eq]=${broadcastId}&fields=id,title,body,user,channel,broadcast`,
+    undefined,
+    {
+      Authorization: `Bearer ${String(process.env.DIRECTUS_ACCESS_TOKEN)}`,
+    },
+    testSuiteId,
+  );
+
+  return (response.data as UserNotification[]) || [];
 }

@@ -194,6 +194,78 @@
         "versioning": false
       },
       "schema": {}
+    },
+    {
+      "collection": "notification_broadcast",
+      "meta": {
+        "collection": "notification_broadcast",
+        "icon": "campaign",
+        "note": "Broadcast notification templates for group messaging",
+        "display_template": "{{title}} ({{status}})",
+        "hidden": false,
+        "singleton": false,
+        "translations": [
+          {
+            "language": "en-US",
+            "translation": "Broadcast Notifications",
+            "singular": "Broadcast Notification",
+            "plural": "Broadcast Notifications"
+          },
+          {
+            "language": "pt-BR",
+            "translation": "Notificações em Grupo",
+            "singular": "Notificação em Grupo",
+            "plural": "Notificações em Grupo"
+          }
+        ],
+        "sort_field": "date_created"
+      },
+      "schema": {}
+    },
+    {
+      "collection": "notification_broadcast_translations",
+      "meta": {
+        "collection": "notification_broadcast_translations",
+        "icon": "import_export",
+        "note": "Broadcast notification translations",
+        "hidden": true,
+        "singleton": false,
+        "translations": [
+          {
+            "language": "en-US",
+            "translation": "Broadcast Translations",
+            "singular": "Broadcast Translation",
+            "plural": "Broadcast Translations"
+          },
+          {
+            "language": "pt-BR",
+            "translation": "Traduções de Broadcast",
+            "singular": "Tradução de Broadcast",
+            "plural": "Traduções de Broadcast"
+          }
+        ]
+      },
+      "schema": {}
+    },
+    {
+      "collection": "notification_broadcast_roles",
+      "meta": {
+        "collection": "notification_broadcast_roles",
+        "icon": "import_export",
+        "hidden": true,
+        "singleton": false
+      },
+      "schema": {}
+    },
+    {
+      "collection": "notification_broadcast_users",
+      "meta": {
+        "collection": "notification_broadcast_users",
+        "icon": "import_export",
+        "hidden": true,
+        "singleton": false
+      },
+      "schema": {}
     }
   ],
   "fields": [
@@ -266,7 +338,9 @@
       "meta": {
         "collection": "push_delivery",
         "field": "id",
-        "special": ["uuid"],
+        "special": [
+          "uuid"
+        ],
         "interface": "input",
         "options": null,
         "display": null,
@@ -310,7 +384,9 @@
       "meta": {
         "collection": "push_delivery",
         "field": "notification",
-        "special": ["m2o"],
+        "special": [
+          "m2o"
+        ],
         "interface": "select-dropdown-m2o",
         "options": null,
         "display": null,
@@ -354,7 +430,9 @@
       "meta": {
         "collection": "push_delivery",
         "field": "subscription",
-        "special": ["m2o"],
+        "special": [
+          "m2o"
+        ],
         "interface": "select-dropdown-m2o",
         "options": null,
         "display": null,
@@ -561,7 +639,9 @@
       "meta": {
         "collection": "push_delivery",
         "field": "date_queued",
-        "special": ["cast-timestamp"],
+        "special": [
+          "cast-timestamp"
+        ],
         "interface": "datetime",
         "options": null,
         "display": "datetime",
@@ -607,7 +687,9 @@
       "meta": {
         "collection": "push_delivery",
         "field": "date_sent",
-        "special": ["cast-timestamp"],
+        "special": [
+          "cast-timestamp"
+        ],
         "interface": "datetime",
         "options": null,
         "display": "datetime",
@@ -653,7 +735,9 @@
       "meta": {
         "collection": "push_delivery",
         "field": "date_delivered",
-        "special": ["cast-timestamp"],
+        "special": [
+          "cast-timestamp"
+        ],
         "interface": "datetime",
         "options": null,
         "display": "datetime",
@@ -699,7 +783,9 @@
       "meta": {
         "collection": "push_delivery",
         "field": "date_read",
-        "special": ["cast-timestamp"],
+        "special": [
+          "cast-timestamp"
+        ],
         "interface": "datetime",
         "options": null,
         "display": "datetime",
@@ -745,7 +831,9 @@
       "meta": {
         "collection": "push_delivery",
         "field": "date_failed",
-        "special": ["cast-timestamp"],
+        "special": [
+          "cast-timestamp"
+        ],
         "interface": "datetime",
         "options": null,
         "display": "datetime",
@@ -879,7 +967,9 @@
       "meta": {
         "collection": "push_delivery",
         "field": "date_retry",
-        "special": ["cast-timestamp"],
+        "special": [
+          "cast-timestamp"
+        ],
         "interface": "datetime",
         "options": null,
         "display": "datetime",
@@ -925,7 +1015,9 @@
       "meta": {
         "collection": "push_delivery",
         "field": "metadata",
-        "special": ["json"],
+        "special": [
+          "json"
+        ],
         "interface": "input-code",
         "options": null,
         "display": null,
@@ -969,7 +1061,9 @@
       "meta": {
         "collection": "push_subscription",
         "field": "id",
-        "special": ["uuid"],
+        "special": [
+          "uuid"
+        ],
         "interface": "input",
         "options": null,
         "display": null,
@@ -1013,7 +1107,9 @@
       "meta": {
         "collection": "push_subscription",
         "field": "user",
-        "special": ["m2o"],
+        "special": [
+          "m2o"
+        ],
         "interface": "select-dropdown-m2o",
         "options": {
           "template": "{{avatar}} {{first_name}} {{last_name}}"
@@ -1103,7 +1199,9 @@
       "meta": {
         "collection": "push_subscription",
         "field": "keys",
-        "special": ["json"],
+        "special": [
+          "json"
+        ],
         "interface": "input-code",
         "options": null,
         "display": null,
@@ -1279,7 +1377,10 @@
       "meta": {
         "collection": "push_subscription",
         "field": "date_created",
-        "special": ["date-created", "cast-timestamp"],
+        "special": [
+          "date-created",
+          "cast-timestamp"
+        ],
         "interface": "datetime",
         "options": null,
         "display": "datetime",
@@ -1327,7 +1428,9 @@
       "meta": {
         "collection": "push_subscription",
         "field": "date_last_used",
-        "special": ["cast-timestamp"],
+        "special": [
+          "cast-timestamp"
+        ],
         "interface": "datetime",
         "options": null,
         "display": "datetime",
@@ -1373,7 +1476,9 @@
       "meta": {
         "collection": "push_subscription",
         "field": "date_expires",
-        "special": ["cast-timestamp"],
+        "special": [
+          "cast-timestamp"
+        ],
         "interface": "datetime",
         "options": null,
         "display": "datetime",
@@ -1402,7 +1507,9 @@
       "meta": {
         "collection": "push_subscription",
         "field": "deliveries",
-        "special": ["o2m"],
+        "special": [
+          "o2m"
+        ],
         "interface": "list-o2m",
         "options": {
           "template": "{{notification.title}} ({{status}})"
@@ -1459,7 +1566,9 @@
       "meta": {
         "collection": "user_notification",
         "field": "id",
-        "special": ["uuid"],
+        "special": [
+          "uuid"
+        ],
         "interface": "input",
         "options": null,
         "display": null,
@@ -1591,7 +1700,9 @@
       "meta": {
         "collection": "user_notification",
         "field": "user",
-        "special": ["m2o"],
+        "special": [
+          "m2o"
+        ],
         "interface": "select-dropdown-m2o",
         "options": {
           "template": "{{avatar}} {{first_name}} {{last_name}}"
@@ -1942,7 +2053,9 @@
       "meta": {
         "collection": "user_notification",
         "field": "icon",
-        "special": ["file"],
+        "special": [
+          "file"
+        ],
         "interface": "file-image",
         "options": {
           "crop": false
@@ -1997,7 +2110,9 @@
       "meta": {
         "collection": "user_notification",
         "field": "data",
-        "special": ["json"],
+        "special": [
+          "json"
+        ],
         "interface": "input-code",
         "options": null,
         "display": null,
@@ -2041,7 +2156,9 @@
       "meta": {
         "collection": "user_notification",
         "field": "user_created",
-        "special": ["user-created"],
+        "special": [
+          "user-created"
+        ],
         "interface": "select-dropdown-m2o",
         "options": {
           "template": "{{avatar}} {{first_name}} {{last_name}}"
@@ -2087,7 +2204,10 @@
       "meta": {
         "collection": "user_notification",
         "field": "date_created",
-        "special": ["date-created", "cast-timestamp"],
+        "special": [
+          "date-created",
+          "cast-timestamp"
+        ],
         "interface": "datetime",
         "options": null,
         "display": "datetime",
@@ -2135,7 +2255,9 @@
       "meta": {
         "collection": "user_notification",
         "field": "date_expires",
-        "special": ["cast-timestamp"],
+        "special": [
+          "cast-timestamp"
+        ],
         "interface": "datetime",
         "options": null,
         "display": "datetime",
@@ -2164,7 +2286,9 @@
       "meta": {
         "collection": "user_notification",
         "field": "deliveries",
-        "special": ["o2m"],
+        "special": [
+          "o2m"
+        ],
         "interface": "list-o2m",
         "options": {
           "template": "{{subscription.device_name}} - {{status}}"
@@ -2204,7 +2328,9 @@
       "meta": {
         "collection": "user_notification",
         "field": "translations",
-        "special": ["translations"],
+        "special": [
+          "translations"
+        ],
         "interface": "translations",
         "options": {
           "languageField": "languages_code",
@@ -2363,15 +2489,27 @@
         "interface": "select-dropdown",
         "options": {
           "choices": [
-            { "text": "Left to Right", "value": "ltr" },
-            { "text": "Right to Left", "value": "rtl" }
+            {
+              "text": "Left to Right",
+              "value": "ltr"
+            },
+            {
+              "text": "Right to Left",
+              "value": "rtl"
+            }
           ]
         },
         "display": "labels",
         "display_options": {
           "choices": [
-            { "text": "LTR", "value": "ltr" },
-            { "text": "RTL", "value": "rtl" }
+            {
+              "text": "LTR",
+              "value": "ltr"
+            },
+            {
+              "text": "RTL",
+              "value": "rtl"
+            }
           ]
         },
         "readonly": false,
@@ -2413,7 +2551,9 @@
       "meta": {
         "collection": "user_notification_translations",
         "field": "id",
-        "special": ["uuid"],
+        "special": [
+          "uuid"
+        ],
         "interface": "input",
         "options": null,
         "display": null,
@@ -2625,6 +2765,980 @@
         "validation_message": null,
         "searchable": true
       }
+    },
+    {
+      "collection": "notification_broadcast",
+      "field": "id",
+      "type": "uuid",
+      "schema": {
+        "name": "id",
+        "table": "notification_broadcast",
+        "data_type": "uuid",
+        "is_nullable": false,
+        "is_primary_key": true,
+        "has_auto_increment": false
+      },
+      "meta": {
+        "collection": "notification_broadcast",
+        "field": "id",
+        "special": [
+          "uuid"
+        ],
+        "interface": "input",
+        "readonly": true,
+        "hidden": true,
+        "sort": 1
+      }
+    },
+    {
+      "collection": "notification_broadcast",
+      "field": "title",
+      "type": "string",
+      "schema": {
+        "name": "title",
+        "table": "notification_broadcast",
+        "data_type": "varchar",
+        "max_length": 255,
+        "is_nullable": false,
+        "is_primary_key": false,
+        "has_auto_increment": false,
+        "default_value": null
+      },
+      "meta": {
+        "collection": "notification_broadcast",
+        "field": "title",
+        "special": null,
+        "interface": "input",
+        "options": null,
+        "readonly": false,
+        "hidden": false,
+        "sort": 2,
+        "width": "full",
+        "note": "Fallback title",
+        "required": true
+      }
+    },
+    {
+      "collection": "notification_broadcast",
+      "field": "body",
+      "type": "text",
+      "schema": {
+        "name": "body",
+        "table": "notification_broadcast",
+        "data_type": "text",
+        "is_nullable": false,
+        "is_primary_key": false
+      },
+      "meta": {
+        "collection": "notification_broadcast",
+        "field": "body",
+        "interface": "input-rich-text-md",
+        "sort": 3,
+        "width": "full",
+        "note": "Fallback body",
+        "required": true
+      }
+    },
+    {
+      "collection": "notification_broadcast",
+      "field": "translations",
+      "type": "alias",
+      "schema": null,
+      "meta": {
+        "collection": "notification_broadcast",
+        "field": "translations",
+        "special": [
+          "translations"
+        ],
+        "interface": "translations",
+        "options": {
+          "languageField": "languages_code",
+          "defaultLanguage": "en-US",
+          "userLanguage": true
+        },
+        "sort": 4,
+        "width": "full",
+        "note": "Translated title and body"
+      }
+    },
+    {
+      "collection": "notification_broadcast",
+      "field": "target_type",
+      "type": "string",
+      "schema": {
+        "name": "target_type",
+        "table": "notification_broadcast",
+        "data_type": "varchar",
+        "max_length": 255,
+        "is_nullable": false,
+        "is_primary_key": false,
+        "has_auto_increment": false,
+        "default_value": "all"
+      },
+      "meta": {
+        "collection": "notification_broadcast",
+        "field": "target_type",
+        "special": null,
+        "interface": "select-dropdown",
+        "options": {
+          "choices": [
+            {
+              "text": "All Users",
+              "value": "all"
+            },
+            {
+              "text": "By Roles",
+              "value": "roles"
+            },
+            {
+              "text": "Specific Users",
+              "value": "users"
+            },
+            {
+              "text": "Custom Filter",
+              "value": "filter"
+            }
+          ]
+        },
+        "readonly": false,
+        "hidden": false,
+        "sort": 5,
+        "width": "full",
+        "note": "How to select recipients",
+        "required": true
+      }
+    },
+    {
+      "collection": "notification_broadcast",
+      "field": "target_roles",
+      "type": "alias",
+      "schema": null,
+      "meta": {
+        "collection": "notification_broadcast",
+        "field": "target_roles",
+        "special": [
+          "m2m"
+        ],
+        "interface": "list-m2m",
+        "options": null,
+        "sort": 6,
+        "width": "full",
+        "note": "Target roles when target_type is roles"
+      }
+    },
+    {
+      "collection": "notification_broadcast",
+      "field": "target_users",
+      "type": "alias",
+      "schema": null,
+      "meta": {
+        "collection": "notification_broadcast",
+        "field": "target_users",
+        "special": [
+          "m2m"
+        ],
+        "interface": "list-m2m",
+        "options": null,
+        "sort": 7,
+        "width": "full",
+        "note": "Target users when target_type is users"
+      }
+    },
+    {
+      "collection": "notification_broadcast",
+      "field": "target_filter",
+      "type": "json",
+      "schema": {
+        "name": "target_filter",
+        "table": "notification_broadcast",
+        "data_type": "json",
+        "is_nullable": true
+      },
+      "meta": {
+        "collection": "notification_broadcast",
+        "field": "target_filter",
+        "special": [
+          "json"
+        ],
+        "interface": "input-code",
+        "sort": 8,
+        "width": "full",
+        "note": "Custom filter when target_type is filter"
+      }
+    },
+    {
+      "collection": "notification_broadcast",
+      "field": "channel",
+      "type": "string",
+      "schema": {
+        "name": "channel",
+        "table": "notification_broadcast",
+        "data_type": "varchar",
+        "max_length": 255,
+        "is_nullable": false,
+        "is_primary_key": false,
+        "has_auto_increment": false,
+        "default_value": "push"
+      },
+      "meta": {
+        "collection": "notification_broadcast",
+        "field": "channel",
+        "special": null,
+        "interface": "select-dropdown",
+        "options": {
+          "choices": [
+            {
+              "text": "Push",
+              "value": "push",
+              "icon": "notifications_active",
+              "color": "#3399FF"
+            },
+            {
+              "text": "Email",
+              "value": "email",
+              "icon": "email",
+              "color": "#F59E0B"
+            },
+            {
+              "text": "SMS",
+              "value": "sms",
+              "icon": "sms",
+              "color": "#2ECDA7"
+            },
+            {
+              "text": "In-App",
+              "value": "in_app",
+              "icon": "info",
+              "color": "#8B5CF6"
+            }
+          ]
+        },
+        "readonly": false,
+        "hidden": false,
+        "sort": 9,
+        "width": "full",
+        "note": null,
+        "required": true
+      }
+    },
+    {
+      "collection": "notification_broadcast",
+      "field": "priority",
+      "type": "string",
+      "schema": {
+        "name": "priority",
+        "table": "notification_broadcast",
+        "data_type": "varchar",
+        "max_length": 255,
+        "is_nullable": true,
+        "is_primary_key": false,
+        "has_auto_increment": false,
+        "default_value": "normal"
+      },
+      "meta": {
+        "collection": "notification_broadcast",
+        "field": "priority",
+        "special": null,
+        "interface": "select-dropdown",
+        "options": {
+          "choices": [
+            {
+              "text": "Low",
+              "value": "low",
+              "icon": "trending_down",
+              "color": "#3399FF"
+            },
+            {
+              "text": "Normal",
+              "value": "normal",
+              "icon": "remove"
+            },
+            {
+              "text": "High",
+              "value": "high",
+              "icon": "trending_up",
+              "color": "#F59E0B"
+            },
+            {
+              "text": "Urgent",
+              "value": "urgent",
+              "icon": "notification_important",
+              "color": "#E35169"
+            }
+          ]
+        },
+        "readonly": false,
+        "hidden": false,
+        "sort": 10,
+        "width": "half",
+        "note": null,
+        "required": false
+      }
+    },
+    {
+      "collection": "notification_broadcast",
+      "field": "icon",
+      "type": "uuid",
+      "schema": {
+        "name": "icon",
+        "table": "notification_broadcast",
+        "data_type": "char",
+        "max_length": 36,
+        "is_nullable": true,
+        "foreign_key_column": "id",
+        "foreign_key_table": "directus_files"
+      },
+      "meta": {
+        "collection": "notification_broadcast",
+        "field": "icon",
+        "special": [
+          "file"
+        ],
+        "interface": "file-image",
+        "sort": 11,
+        "width": "half"
+      }
+    },
+    {
+      "collection": "notification_broadcast",
+      "field": "icon_url",
+      "type": "string",
+      "schema": {
+        "name": "icon_url",
+        "table": "notification_broadcast",
+        "data_type": "varchar",
+        "max_length": 500,
+        "is_nullable": true,
+        "is_primary_key": false,
+        "has_auto_increment": false,
+        "default_value": null
+      },
+      "meta": {
+        "collection": "notification_broadcast",
+        "field": "icon_url",
+        "special": null,
+        "interface": "input",
+        "options": null,
+        "readonly": false,
+        "hidden": false,
+        "sort": 12,
+        "width": "full",
+        "note": "External icon URL",
+        "required": false
+      }
+    },
+    {
+      "collection": "notification_broadcast",
+      "field": "action_url",
+      "type": "string",
+      "schema": {
+        "name": "action_url",
+        "table": "notification_broadcast",
+        "data_type": "varchar",
+        "max_length": 500,
+        "is_nullable": true,
+        "is_primary_key": false,
+        "has_auto_increment": false,
+        "default_value": null
+      },
+      "meta": {
+        "collection": "notification_broadcast",
+        "field": "action_url",
+        "special": null,
+        "interface": "input",
+        "options": null,
+        "readonly": false,
+        "hidden": false,
+        "sort": 13,
+        "width": "full",
+        "note": "URL on click",
+        "required": false
+      }
+    },
+    {
+      "collection": "notification_broadcast",
+      "field": "data",
+      "type": "json",
+      "schema": {
+        "name": "data",
+        "table": "notification_broadcast",
+        "data_type": "json",
+        "is_nullable": true
+      },
+      "meta": {
+        "collection": "notification_broadcast",
+        "field": "data",
+        "special": [
+          "json"
+        ],
+        "interface": "input-code",
+        "sort": 14,
+        "width": "full",
+        "note": null
+      }
+    },
+    {
+      "collection": "notification_broadcast",
+      "field": "status",
+      "type": "string",
+      "schema": {
+        "name": "status",
+        "table": "notification_broadcast",
+        "data_type": "varchar",
+        "max_length": 255,
+        "is_nullable": false,
+        "is_primary_key": false,
+        "has_auto_increment": false,
+        "default_value": "draft"
+      },
+      "meta": {
+        "collection": "notification_broadcast",
+        "field": "status",
+        "special": null,
+        "interface": "select-dropdown",
+        "options": {
+          "choices": [
+            {
+              "text": "Draft",
+              "value": "draft"
+            },
+            {
+              "text": "Processing",
+              "value": "processing"
+            },
+            {
+              "text": "Completed",
+              "value": "completed"
+            },
+            {
+              "text": "Failed",
+              "value": "failed"
+            }
+          ]
+        },
+        "readonly": false,
+        "hidden": false,
+        "sort": 15,
+        "width": "half",
+        "note": null,
+        "required": true
+      }
+    },
+    {
+      "collection": "notification_broadcast",
+      "field": "total_users",
+      "type": "integer",
+      "schema": {
+        "name": "total_users",
+        "table": "notification_broadcast",
+        "data_type": "integer",
+        "is_nullable": true,
+        "default_value": null
+      },
+      "meta": {
+        "collection": "notification_broadcast",
+        "field": "total_users",
+        "interface": "input",
+        "sort": 16,
+        "width": "half",
+        "readonly": true,
+        "note": null
+      }
+    },
+    {
+      "collection": "notification_broadcast",
+      "field": "total_created",
+      "type": "integer",
+      "schema": {
+        "name": "total_created",
+        "table": "notification_broadcast",
+        "data_type": "integer",
+        "is_nullable": true,
+        "default_value": null
+      },
+      "meta": {
+        "collection": "notification_broadcast",
+        "field": "total_created",
+        "interface": "input",
+        "sort": 17,
+        "width": "half",
+        "readonly": true,
+        "note": null
+      }
+    },
+    {
+      "collection": "notification_broadcast",
+      "field": "total_failed",
+      "type": "integer",
+      "schema": {
+        "name": "total_failed",
+        "table": "notification_broadcast",
+        "data_type": "integer",
+        "is_nullable": true,
+        "default_value": null
+      },
+      "meta": {
+        "collection": "notification_broadcast",
+        "field": "total_failed",
+        "interface": "input",
+        "sort": 18,
+        "width": "half",
+        "readonly": true,
+        "note": null
+      }
+    },
+    {
+      "collection": "notification_broadcast",
+      "field": "user_created",
+      "type": "string",
+      "schema": {
+        "name": "user_created",
+        "table": "notification_broadcast",
+        "data_type": "char",
+        "max_length": 36,
+        "is_nullable": true,
+        "is_primary_key": false,
+        "has_auto_increment": false,
+        "default_value": null,
+        "foreign_key_column": "id",
+        "foreign_key_table": "directus_users"
+      },
+      "meta": {
+        "collection": "notification_broadcast",
+        "field": "user_created",
+        "special": [
+          "user-created"
+        ],
+        "interface": "select-dropdown-m2o",
+        "options": null,
+        "readonly": true,
+        "hidden": false,
+        "sort": 19,
+        "width": "full",
+        "note": null,
+        "required": false
+      }
+    },
+    {
+      "collection": "notification_broadcast",
+      "field": "date_created",
+      "type": "timestamp",
+      "schema": {
+        "name": "date_created",
+        "table": "notification_broadcast",
+        "data_type": "datetime",
+        "is_nullable": true
+      },
+      "meta": {
+        "collection": "notification_broadcast",
+        "field": "date_created",
+        "special": [
+          "date-created",
+          "cast-timestamp"
+        ],
+        "interface": "datetime",
+        "display": "datetime",
+        "display_options": {
+          "relative": true
+        },
+        "readonly": true,
+        "sort": 20,
+        "width": "half",
+        "note": null
+      }
+    },
+    {
+      "collection": "notification_broadcast",
+      "field": "date_processed",
+      "type": "timestamp",
+      "schema": {
+        "name": "date_processed",
+        "table": "notification_broadcast",
+        "data_type": "datetime",
+        "is_nullable": true
+      },
+      "meta": {
+        "collection": "notification_broadcast",
+        "field": "date_processed",
+        "special": [
+          "cast-timestamp"
+        ],
+        "interface": "datetime",
+        "display": "datetime",
+        "display_options": {
+          "relative": true
+        },
+        "readonly": false,
+        "sort": 21,
+        "width": "half",
+        "note": "When processing finished"
+      }
+    },
+    {
+      "collection": "notification_broadcast",
+      "field": "date_expires",
+      "type": "timestamp",
+      "schema": {
+        "name": "date_expires",
+        "table": "notification_broadcast",
+        "data_type": "datetime",
+        "is_nullable": true
+      },
+      "meta": {
+        "collection": "notification_broadcast",
+        "field": "date_expires",
+        "special": [
+          "cast-timestamp"
+        ],
+        "interface": "datetime",
+        "display": "datetime",
+        "display_options": {
+          "relative": true
+        },
+        "readonly": false,
+        "sort": 22,
+        "width": "half",
+        "note": "Expiration copied to notifications"
+      }
+    },
+    {
+      "collection": "notification_broadcast",
+      "field": "notifications",
+      "type": "alias",
+      "schema": null,
+      "meta": {
+        "collection": "notification_broadcast",
+        "field": "notifications",
+        "special": [
+          "o2m"
+        ],
+        "interface": "list-o2m",
+        "options": null,
+        "sort": 23,
+        "width": "full",
+        "note": "Generated user notifications"
+      }
+    },
+    {
+      "collection": "notification_broadcast_translations",
+      "field": "id",
+      "type": "uuid",
+      "schema": {
+        "name": "id",
+        "table": "notification_broadcast_translations",
+        "data_type": "uuid",
+        "is_nullable": false,
+        "is_primary_key": true,
+        "has_auto_increment": false
+      },
+      "meta": {
+        "collection": "notification_broadcast_translations",
+        "field": "id",
+        "special": [
+          "uuid"
+        ],
+        "interface": "input",
+        "readonly": true,
+        "hidden": true,
+        "sort": 1
+      }
+    },
+    {
+      "collection": "notification_broadcast_translations",
+      "field": "notification_broadcast_id",
+      "type": "string",
+      "schema": {
+        "name": "notification_broadcast_id",
+        "table": "notification_broadcast_translations",
+        "data_type": "char",
+        "max_length": 36,
+        "is_nullable": false,
+        "is_primary_key": false,
+        "has_auto_increment": false,
+        "default_value": null,
+        "foreign_key_column": "id",
+        "foreign_key_table": "notification_broadcast"
+      },
+      "meta": {
+        "collection": "notification_broadcast_translations",
+        "field": "notification_broadcast_id",
+        "special": null,
+        "interface": "input",
+        "options": null,
+        "readonly": false,
+        "hidden": true,
+        "sort": 2,
+        "width": "full",
+        "note": null,
+        "required": true
+      }
+    },
+    {
+      "collection": "notification_broadcast_translations",
+      "field": "languages_code",
+      "type": "string",
+      "schema": {
+        "name": "languages_code",
+        "table": "notification_broadcast_translations",
+        "data_type": "char",
+        "max_length": 36,
+        "is_nullable": false,
+        "is_primary_key": false,
+        "has_auto_increment": false,
+        "default_value": null,
+        "foreign_key_column": "code",
+        "foreign_key_table": "languages"
+      },
+      "meta": {
+        "collection": "notification_broadcast_translations",
+        "field": "languages_code",
+        "special": null,
+        "interface": "input",
+        "options": null,
+        "readonly": false,
+        "hidden": true,
+        "sort": 3,
+        "width": "full",
+        "note": null,
+        "required": true
+      }
+    },
+    {
+      "collection": "notification_broadcast_translations",
+      "field": "title",
+      "type": "string",
+      "schema": {
+        "name": "title",
+        "table": "notification_broadcast_translations",
+        "data_type": "varchar",
+        "max_length": 255,
+        "is_nullable": false,
+        "is_primary_key": false,
+        "has_auto_increment": false,
+        "default_value": null
+      },
+      "meta": {
+        "collection": "notification_broadcast_translations",
+        "field": "title",
+        "special": null,
+        "interface": "input",
+        "options": null,
+        "readonly": false,
+        "hidden": false,
+        "sort": 4,
+        "width": "full",
+        "note": null,
+        "required": true
+      }
+    },
+    {
+      "collection": "notification_broadcast_translations",
+      "field": "body",
+      "type": "text",
+      "schema": {
+        "name": "body",
+        "table": "notification_broadcast_translations",
+        "data_type": "text",
+        "is_nullable": false,
+        "is_primary_key": false
+      },
+      "meta": {
+        "collection": "notification_broadcast_translations",
+        "field": "body",
+        "interface": "input-rich-text-md",
+        "sort": 5,
+        "width": "full",
+        "note": null,
+        "required": true
+      }
+    },
+    {
+      "collection": "notification_broadcast_roles",
+      "field": "id",
+      "type": "integer",
+      "schema": {
+        "name": "id",
+        "table": "notification_broadcast_roles",
+        "data_type": "integer",
+        "is_primary_key": true,
+        "has_auto_increment": true
+      },
+      "meta": {
+        "collection": "notification_broadcast_roles",
+        "field": "id",
+        "hidden": true,
+        "sort": 1
+      }
+    },
+    {
+      "collection": "notification_broadcast_roles",
+      "field": "notification_broadcast_id",
+      "type": "string",
+      "schema": {
+        "name": "notification_broadcast_id",
+        "table": "notification_broadcast_roles",
+        "data_type": "char",
+        "max_length": 36,
+        "is_nullable": false,
+        "is_primary_key": false,
+        "has_auto_increment": false,
+        "default_value": null,
+        "foreign_key_column": "id",
+        "foreign_key_table": "notification_broadcast"
+      },
+      "meta": {
+        "collection": "notification_broadcast_roles",
+        "field": "notification_broadcast_id",
+        "special": null,
+        "interface": "input",
+        "options": null,
+        "readonly": false,
+        "hidden": true,
+        "sort": 2,
+        "width": "full",
+        "note": null,
+        "required": true
+      }
+    },
+    {
+      "collection": "notification_broadcast_roles",
+      "field": "directus_roles_id",
+      "type": "string",
+      "schema": {
+        "name": "directus_roles_id",
+        "table": "notification_broadcast_roles",
+        "data_type": "char",
+        "max_length": 36,
+        "is_nullable": false,
+        "is_primary_key": false,
+        "has_auto_increment": false,
+        "default_value": null,
+        "foreign_key_column": "id",
+        "foreign_key_table": "directus_roles"
+      },
+      "meta": {
+        "collection": "notification_broadcast_roles",
+        "field": "directus_roles_id",
+        "special": null,
+        "interface": "input",
+        "options": null,
+        "readonly": false,
+        "hidden": true,
+        "sort": 3,
+        "width": "full",
+        "note": null,
+        "required": true
+      }
+    },
+    {
+      "collection": "notification_broadcast_users",
+      "field": "id",
+      "type": "integer",
+      "schema": {
+        "name": "id",
+        "table": "notification_broadcast_users",
+        "data_type": "integer",
+        "is_primary_key": true,
+        "has_auto_increment": true
+      },
+      "meta": {
+        "collection": "notification_broadcast_users",
+        "field": "id",
+        "hidden": true,
+        "sort": 1
+      }
+    },
+    {
+      "collection": "notification_broadcast_users",
+      "field": "notification_broadcast_id",
+      "type": "string",
+      "schema": {
+        "name": "notification_broadcast_id",
+        "table": "notification_broadcast_users",
+        "data_type": "char",
+        "max_length": 36,
+        "is_nullable": false,
+        "is_primary_key": false,
+        "has_auto_increment": false,
+        "default_value": null,
+        "foreign_key_column": "id",
+        "foreign_key_table": "notification_broadcast"
+      },
+      "meta": {
+        "collection": "notification_broadcast_users",
+        "field": "notification_broadcast_id",
+        "special": null,
+        "interface": "input",
+        "options": null,
+        "readonly": false,
+        "hidden": true,
+        "sort": 2,
+        "width": "full",
+        "note": null,
+        "required": true
+      }
+    },
+    {
+      "collection": "notification_broadcast_users",
+      "field": "directus_users_id",
+      "type": "string",
+      "schema": {
+        "name": "directus_users_id",
+        "table": "notification_broadcast_users",
+        "data_type": "char",
+        "max_length": 36,
+        "is_nullable": false,
+        "is_primary_key": false,
+        "has_auto_increment": false,
+        "default_value": null,
+        "foreign_key_column": "id",
+        "foreign_key_table": "directus_users"
+      },
+      "meta": {
+        "collection": "notification_broadcast_users",
+        "field": "directus_users_id",
+        "special": null,
+        "interface": "input",
+        "options": null,
+        "readonly": false,
+        "hidden": true,
+        "sort": 3,
+        "width": "full",
+        "note": null,
+        "required": true
+      }
+    },
+    {
+      "collection": "user_notification",
+      "field": "broadcast",
+      "type": "string",
+      "schema": {
+        "name": "broadcast",
+        "table": "user_notification",
+        "data_type": "char",
+        "max_length": 36,
+        "is_nullable": true,
+        "is_primary_key": false,
+        "has_auto_increment": false,
+        "default_value": null,
+        "foreign_key_column": "id",
+        "foreign_key_table": "notification_broadcast"
+      },
+      "meta": {
+        "collection": "user_notification",
+        "field": "broadcast",
+        "special": [
+          "m2o"
+        ],
+        "interface": "select-dropdown-m2o",
+        "options": null,
+        "readonly": false,
+        "hidden": false,
+        "sort": 15,
+        "width": "full",
+        "note": "Broadcast campaign that generated this notification",
+        "required": false
+      }
     }
   ],
   "relations": [
@@ -2826,6 +3940,183 @@
         "junction_field": "languages_code",
         "sort_field": null,
         "one_deselect_action": "nullify"
+      }
+    },
+    {
+      "collection": "notification_broadcast",
+      "field": "user_created",
+      "related_collection": "directus_users",
+      "schema": {
+        "table": "notification_broadcast",
+        "column": "user_created",
+        "foreign_key_table": "directus_users",
+        "foreign_key_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      },
+      "meta": {
+        "many_collection": "notification_broadcast",
+        "many_field": "user_created",
+        "one_collection": "directus_users",
+        "one_field": null
+      }
+    },
+    {
+      "collection": "notification_broadcast",
+      "field": "icon",
+      "related_collection": "directus_files",
+      "schema": {
+        "table": "notification_broadcast",
+        "column": "icon",
+        "foreign_key_table": "directus_files",
+        "foreign_key_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      "meta": {
+        "many_collection": "notification_broadcast",
+        "many_field": "icon",
+        "one_collection": "directus_files",
+        "one_field": null
+      }
+    },
+    {
+      "collection": "user_notification",
+      "field": "broadcast",
+      "related_collection": "notification_broadcast",
+      "schema": {
+        "table": "user_notification",
+        "column": "broadcast",
+        "foreign_key_table": "notification_broadcast",
+        "foreign_key_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      "meta": {
+        "many_collection": "user_notification",
+        "many_field": "broadcast",
+        "one_collection": "notification_broadcast",
+        "one_field": "notifications"
+      }
+    },
+    {
+      "collection": "notification_broadcast_translations",
+      "field": "notification_broadcast_id",
+      "related_collection": "notification_broadcast",
+      "schema": {
+        "table": "notification_broadcast_translations",
+        "column": "notification_broadcast_id",
+        "foreign_key_table": "notification_broadcast",
+        "foreign_key_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      "meta": {
+        "many_collection": "notification_broadcast_translations",
+        "many_field": "notification_broadcast_id",
+        "one_collection": "notification_broadcast",
+        "one_field": "translations",
+        "junction_field": "languages_code"
+      }
+    },
+    {
+      "collection": "notification_broadcast_translations",
+      "field": "languages_code",
+      "related_collection": "languages",
+      "schema": {
+        "table": "notification_broadcast_translations",
+        "column": "languages_code",
+        "foreign_key_table": "languages",
+        "foreign_key_column": "code",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      "meta": {
+        "many_collection": "notification_broadcast_translations",
+        "many_field": "languages_code",
+        "one_collection": "languages",
+        "one_field": null,
+        "junction_field": "notification_broadcast_id"
+      }
+    },
+    {
+      "collection": "notification_broadcast_roles",
+      "field": "notification_broadcast_id",
+      "related_collection": "notification_broadcast",
+      "schema": {
+        "table": "notification_broadcast_roles",
+        "column": "notification_broadcast_id",
+        "foreign_key_table": "notification_broadcast",
+        "foreign_key_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      "meta": {
+        "many_collection": "notification_broadcast_roles",
+        "many_field": "notification_broadcast_id",
+        "one_collection": "notification_broadcast",
+        "one_field": "target_roles",
+        "junction_field": "directus_roles_id"
+      }
+    },
+    {
+      "collection": "notification_broadcast_roles",
+      "field": "directus_roles_id",
+      "related_collection": "directus_roles",
+      "schema": {
+        "table": "notification_broadcast_roles",
+        "column": "directus_roles_id",
+        "foreign_key_table": "directus_roles",
+        "foreign_key_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      "meta": {
+        "many_collection": "notification_broadcast_roles",
+        "many_field": "directus_roles_id",
+        "one_collection": "directus_roles",
+        "one_field": null,
+        "junction_field": "notification_broadcast_id"
+      }
+    },
+    {
+      "collection": "notification_broadcast_users",
+      "field": "notification_broadcast_id",
+      "related_collection": "notification_broadcast",
+      "schema": {
+        "table": "notification_broadcast_users",
+        "column": "notification_broadcast_id",
+        "foreign_key_table": "notification_broadcast",
+        "foreign_key_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      "meta": {
+        "many_collection": "notification_broadcast_users",
+        "many_field": "notification_broadcast_id",
+        "one_collection": "notification_broadcast",
+        "one_field": "target_users",
+        "junction_field": "directus_users_id"
+      }
+    },
+    {
+      "collection": "notification_broadcast_users",
+      "field": "directus_users_id",
+      "related_collection": "directus_users",
+      "schema": {
+        "table": "notification_broadcast_users",
+        "column": "directus_users_id",
+        "foreign_key_table": "directus_users",
+        "foreign_key_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      "meta": {
+        "many_collection": "notification_broadcast_users",
+        "many_field": "directus_users_id",
+        "one_collection": "directus_users",
+        "one_field": null,
+        "junction_field": "notification_broadcast_id"
       }
     }
   ]

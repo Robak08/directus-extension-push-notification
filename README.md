@@ -415,6 +415,45 @@ await client.request(
 );
 ```
 
+## 📢 Broadcast Notifications
+
+Send notifications to multiple users using `notification_broadcast`. The `broadcast-processor` hook creates one `user_notification` per target user (title/body resolved per user language) and reuses the existing push pipeline.
+
+### Target types
+
+| `target_type` | Description |
+|---------------|-------------|
+| `all` | All active users |
+| `roles` | Users with selected roles (`target_roles`) |
+| `users` | Specific users (`target_users`) |
+| `filter` | Custom Directus filter (`target_filter`) |
+
+### Example
+
+```bash
+curl -X POST https://your-directus.com/items/notification_broadcast \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "System Maintenance",
+    "body": "Maintenance on Sunday",
+    "target_type": "users",
+    "target_users": [{ "directus_users_id": "USER_UUID" }],
+    "channel": "push",
+    "priority": "high",
+    "status": "processing",
+    "translations": [
+      {
+        "languages_code": "pt-BR",
+        "title": "Manutenção do Sistema",
+        "body": "Manutenção no domingo"
+      }
+    ]
+  }'
+```
+
+Use `status: "draft"` while editing; set `status: "processing"` to send. Users with `push_enabled: false` are skipped for `channel: "push"`.
+
 ### Available Fields
 
 | Field          | Type      | Required | Default  | Description                                               |
@@ -552,6 +591,13 @@ The extension automatically creates:
 - One record per notification-device pair
 - Tracks status, attempts, errors, timestamps
 - Enables retry logic and delivery confirmation
+
+**`notification_broadcast`** - Group/broadcast templates
+
+- Target users by role, list, filter, or all active users
+- Supports i18n translations on the template
+- Fans out to individual `user_notification` records with per-user language resolution
+- Tracks `total_users`, `total_created`, `total_failed`, and `date_processed`
 
 **`directus_users.push_enabled`** - User preference toggle
 

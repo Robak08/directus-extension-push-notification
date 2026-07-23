@@ -585,6 +585,29 @@ The extension adds a field to `directus_users`:
 6. Updates delivery status (sent/failed)
 7. Service Worker callbacks update status (delivered/read)
 
+**Broadcast Flow:**
+
+1. Admin creates `notification_broadcast` with targeting and translations
+2. Set `status: "processing"` (or create with that status)
+3. `broadcast-processor` hook resolves target users and creates `user_notification` per user
+4. `notification-trigger` sends push for each notification with `channel: "push"`
+5. Track campaign via `total_created`, `notifications` O2M, and per-user delivery status
+
+```bash
+curl -X POST https://your-directus.com/items/notification_broadcast \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "System Maintenance",
+    "body": "Maintenance on Sunday",
+    "target_type": "roles",
+    "target_roles": [{ "directus_roles_id": "ROLE_UUID" }],
+    "channel": "push",
+    "priority": "high",
+    "status": "processing"
+  }'
+```
+
 ## 💬 Support
 
 - **Issues**: [GitHub Issues](https://github.com/devix-tecnologia/directus-extension-push-notification/issues)

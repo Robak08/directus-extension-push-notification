@@ -163,6 +163,8 @@ test.describe("Schema Validation - Collections, Fields e Relations (E2E)", () =>
     expect(names).toContain("user_notification");
     expect(names).toContain("push_delivery");
     expect(names).toContain("user_notification_translations");
+    expect(names).toContain("notification_broadcast");
+    expect(names).toContain("notification_broadcast_translations");
   });
 
   // ─── Campo push_enabled em directus_users ──────────────────────
@@ -589,5 +591,50 @@ test.describe("Schema Validation - Collections, Fields e Relations (E2E)", () =>
     );
     expect(readResult.data.user.id).toBe(userId);
     expect(readResult.data.user_created.id).toBe(userId);
+  });
+
+  // ─── notification_broadcast ─────────────────────────────────────
+
+  test("notification_broadcast deve ter campos de targeting e status", async () => {
+    const fields = await getFields("notification_broadcast");
+    const fieldNames = fields.map((f) => f.field);
+
+    expect(fieldNames).toContain("title");
+    expect(fieldNames).toContain("body");
+    expect(fieldNames).toContain("target_type");
+    expect(fieldNames).toContain("target_roles");
+    expect(fieldNames).toContain("target_users");
+    expect(fieldNames).toContain("target_filter");
+    expect(fieldNames).toContain("channel");
+    expect(fieldNames).toContain("status");
+    expect(fieldNames).toContain("total_users");
+    expect(fieldNames).toContain("total_created");
+    expect(fieldNames).toContain("notifications");
+    expect(fieldNames).toContain("translations");
+  });
+
+  test("user_notification.broadcast deve ser M2O para notification_broadcast", async () => {
+    const fields = await getFields("user_notification");
+    const relations = await getRelations("user_notification");
+
+    const broadcastField = findField(fields, "broadcast");
+    expect(broadcastField.meta?.special).toContain("m2o");
+    expect(broadcastField.schema?.foreign_key_table).toBe(
+      "notification_broadcast",
+    );
+
+    const broadcastRelation = findRelation(relations, "broadcast");
+    expect(broadcastRelation.related_collection).toBe("notification_broadcast");
+    expect(broadcastRelation.meta?.one_field).toBe("notifications");
+  });
+
+  test("notification_broadcast_translations deve ser junction de traduções", async () => {
+    const fields = await getFields("notification_broadcast_translations");
+    const fieldNames = fields.map((f) => f.field);
+
+    expect(fieldNames).toContain("notification_broadcast_id");
+    expect(fieldNames).toContain("languages_code");
+    expect(fieldNames).toContain("title");
+    expect(fieldNames).toContain("body");
   });
 });
