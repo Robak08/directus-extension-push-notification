@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.2] - 2026-07-23
+
+### Fixed
+
+- 🐛 Reordered schema collection creation so FK targets exist before dependents (fixes broken M2O/O2M/translations interfaces on first install)
+- 🐛 `db-configuration` hook now repairs missing relations on startup and validates all expected relations after apply
+
 ## [0.4.0] - 2026-02-27
 
 ### Added
@@ -165,7 +172,7 @@ ALTER TABLE push_delivery
 After running the migration:
 
 1. Restart your Directus instance
-2. The extension will automatically update collection metadata with translations and display configurations
+2. The `db-configuration` hook will create any **missing** relations on startup, but it does not rename existing fields or update metadata on fields that already exist. If relation interfaces are still broken, recreate the missing relations in the Admin UI or delete the extension collections and restart for a clean apply.
 3. Test push notifications to ensure everything works
 
 ### Technical Details

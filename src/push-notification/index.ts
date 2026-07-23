@@ -170,6 +170,8 @@ export default defineEndpoint(
         await itemsService.updateOne(sub.id, {
           user: user,
           is_active: true,
+          date_expires: null,
+          keys: subscription.keys,
           user_agent: userAgent,
           device_name: deviceName || sub.device_name, // Preserva device_name se não fornecido
         });
@@ -180,6 +182,25 @@ export default defineEndpoint(
           .status(202)
           .send(
             `Subscription with endpoint ${subscription.endpoint} and id ${sub.id} has had it user updated`,
+          );
+        return;
+      }
+
+      if (!sub.is_active) {
+        logger.info(
+          `[Push Notification] Reactivating subscription with endpoint ${subscription.endpoint} on id ${sub.id}`,
+        );
+        await itemsService.updateOne(sub.id, {
+          is_active: true,
+          date_expires: null,
+          keys: subscription.keys,
+          user_agent: userAgent,
+          device_name: deviceName || sub.device_name,
+        });
+        res
+          .status(202)
+          .send(
+            `Subscription with endpoint ${subscription.endpoint} and id ${sub.id} has been reactivated`,
           );
         return;
       }

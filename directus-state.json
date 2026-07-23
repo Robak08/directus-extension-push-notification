@@ -1,33 +1,33 @@
 {
   "collections": [
     {
-      "collection": "push_delivery",
+      "collection": "languages",
       "meta": {
-        "collection": "push_delivery",
-        "icon": "send",
-        "note": "Push Delivery Status (join table)",
-        "display_template": "{{notification.title}} → {{subscription.device_name}} ({{status}})",
-        "hidden": false,
+        "collection": "languages",
+        "icon": "translate",
+        "note": "Códigos de idioma disponíveis para traduções",
+        "display_template": "{{name}} ({{code}})",
+        "hidden": true,
         "singleton": false,
         "translations": [
           {
             "language": "en-US",
-            "translation": "Push Deliveries",
-            "singular": "Push Delivery",
-            "plural": "Push Deliveries"
+            "translation": "Languages",
+            "singular": "Language",
+            "plural": "Languages"
           },
           {
             "language": "pt-BR",
-            "translation": "Entregas Push",
-            "singular": "Entrega Push",
-            "plural": "Entregas Push"
+            "translation": "Idiomas",
+            "singular": "Idioma",
+            "plural": "Idiomas"
           }
         ],
         "archive_field": null,
         "archive_app_filter": false,
         "archive_value": null,
         "unarchive_value": null,
-        "sort_field": "date_queued",
+        "sort_field": null,
         "accountability": "all",
         "color": null,
         "item_duplication_fields": null,
@@ -79,6 +79,33 @@
       "schema": {}
     },
     {
+      "collection": "notification_broadcast",
+      "meta": {
+        "collection": "notification_broadcast",
+        "icon": "campaign",
+        "note": "Broadcast notification templates for group messaging",
+        "display_template": "{{title}} ({{status}})",
+        "hidden": false,
+        "singleton": false,
+        "translations": [
+          {
+            "language": "en-US",
+            "translation": "Broadcast Notifications",
+            "singular": "Broadcast Notification",
+            "plural": "Broadcast Notifications"
+          },
+          {
+            "language": "pt-BR",
+            "translation": "Notificações em Grupo",
+            "singular": "Notificação em Grupo",
+            "plural": "Notificações em Grupo"
+          }
+        ],
+        "sort_field": "date_created"
+      },
+      "schema": {}
+    },
+    {
       "collection": "user_notification",
       "meta": {
         "collection": "user_notification",
@@ -106,45 +133,6 @@
         "archive_value": null,
         "unarchive_value": null,
         "sort_field": "date_created",
-        "accountability": "all",
-        "color": null,
-        "item_duplication_fields": null,
-        "sort": null,
-        "group": null,
-        "collapse": "open",
-        "preview_url": null,
-        "versioning": false
-      },
-      "schema": {}
-    },
-    {
-      "collection": "languages",
-      "meta": {
-        "collection": "languages",
-        "icon": "translate",
-        "note": "Códigos de idioma disponíveis para traduções",
-        "display_template": "{{name}} ({{code}})",
-        "hidden": true,
-        "singleton": false,
-        "translations": [
-          {
-            "language": "en-US",
-            "translation": "Languages",
-            "singular": "Language",
-            "plural": "Languages"
-          },
-          {
-            "language": "pt-BR",
-            "translation": "Idiomas",
-            "singular": "Idioma",
-            "plural": "Idiomas"
-          }
-        ],
-        "archive_field": null,
-        "archive_app_filter": false,
-        "archive_value": null,
-        "unarchive_value": null,
-        "sort_field": null,
         "accountability": "all",
         "color": null,
         "item_duplication_fields": null,
@@ -196,33 +184,6 @@
       "schema": {}
     },
     {
-      "collection": "notification_broadcast",
-      "meta": {
-        "collection": "notification_broadcast",
-        "icon": "campaign",
-        "note": "Broadcast notification templates for group messaging",
-        "display_template": "{{title}} ({{status}})",
-        "hidden": false,
-        "singleton": false,
-        "translations": [
-          {
-            "language": "en-US",
-            "translation": "Broadcast Notifications",
-            "singular": "Broadcast Notification",
-            "plural": "Broadcast Notifications"
-          },
-          {
-            "language": "pt-BR",
-            "translation": "Notificações em Grupo",
-            "singular": "Notificação em Grupo",
-            "plural": "Notificações em Grupo"
-          }
-        ],
-        "sort_field": "date_created"
-      },
-      "schema": {}
-    },
-    {
       "collection": "notification_broadcast_translations",
       "meta": {
         "collection": "notification_broadcast_translations",
@@ -244,6 +205,45 @@
             "plural": "Traduções de Broadcast"
           }
         ]
+      },
+      "schema": {}
+    },
+    {
+      "collection": "push_delivery",
+      "meta": {
+        "collection": "push_delivery",
+        "icon": "send",
+        "note": "Push Delivery Status (join table)",
+        "display_template": "{{notification.title}} → {{subscription.device_name}} ({{status}})",
+        "hidden": false,
+        "singleton": false,
+        "translations": [
+          {
+            "language": "en-US",
+            "translation": "Push Deliveries",
+            "singular": "Push Delivery",
+            "plural": "Push Deliveries"
+          },
+          {
+            "language": "pt-BR",
+            "translation": "Entregas Push",
+            "singular": "Entrega Push",
+            "plural": "Entregas Push"
+          }
+        ],
+        "archive_field": null,
+        "archive_app_filter": false,
+        "archive_value": null,
+        "unarchive_value": null,
+        "sort_field": "date_queued",
+        "accountability": "all",
+        "color": null,
+        "item_duplication_fields": null,
+        "sort": null,
+        "group": null,
+        "collapse": "open",
+        "preview_url": null,
+        "versioning": false
       },
       "schema": {}
     },

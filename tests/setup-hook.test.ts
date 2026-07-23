@@ -83,6 +83,97 @@ describe("Push Notification Extension - Setup Hook", () => {
     logger.info(`✓ All ${expectedFields.length} fields created correctly`);
   });
 
+  test("Should have created key relations for push_subscription and user_notification", async () => {
+    const auth = {
+      Authorization: `Bearer ${String(process.env.DIRECTUS_ACCESS_TOKEN)}`,
+    };
+
+    const subscriptionRelations = await dockerHttpRequest(
+      "GET",
+      "/relations/push_subscription",
+      undefined,
+      auth,
+      testSuiteId,
+    );
+    const notificationRelations = await dockerHttpRequest(
+      "GET",
+      "/relations/user_notification",
+      undefined,
+      auth,
+      testSuiteId,
+    );
+    const deliveryRelations = await dockerHttpRequest(
+      "GET",
+      "/relations/push_delivery",
+      undefined,
+      auth,
+      testSuiteId,
+    );
+    const translationRelations = await dockerHttpRequest(
+      "GET",
+      "/relations/user_notification_translations",
+      undefined,
+      auth,
+      testSuiteId,
+    );
+
+    const subscriptionFieldNames = (
+      (subscriptionRelations.data || subscriptionRelations) as Array<{
+        field: string;
+      }>
+    ).map((relation) => relation.field);
+    const notificationFieldNames = (
+      (notificationRelations.data || notificationRelations) as Array<{
+        field: string;
+      }>
+    ).map((relation) => relation.field);
+    const deliveryFieldNames = (
+      (deliveryRelations.data || deliveryRelations) as Array<{
+        field: string;
+        meta?: { one_field?: string | null };
+      }>
+    ).map((relation) => relation.field);
+    const translationFieldNames = (
+      (translationRelations.data || translationRelations) as Array<{
+        field: string;
+        meta?: { one_field?: string | null; junction_field?: string | null };
+      }>
+    ).map((relation) => relation.field);
+
+    expect(subscriptionFieldNames).toContain("user");
+
+    expect(notificationFieldNames).toContain("user");
+    expect(notificationFieldNames).toContain("user_created");
+    expect(notificationFieldNames).toContain("broadcast");
+
+    expect(deliveryFieldNames).toContain("notification");
+    expect(deliveryFieldNames).toContain("subscription");
+
+    const notificationRelation = (
+      (deliveryRelations.data || deliveryRelations) as Array<{
+        field: string;
+        meta?: { one_field?: string | null };
+      }>
+    ).find((relation) => relation.field === "notification");
+    expect(notificationRelation?.meta?.one_field).toBe("deliveries");
+
+    expect(translationFieldNames).toContain("user_notification_id");
+    expect(translationFieldNames).toContain("languages_code");
+
+    const translationParentRelation = (
+      (translationRelations.data || translationRelations) as Array<{
+        field: string;
+        meta?: { one_field?: string | null; junction_field?: string | null };
+      }>
+    ).find((relation) => relation.field === "user_notification_id");
+    expect(translationParentRelation?.meta?.one_field).toBe("translations");
+    expect(translationParentRelation?.meta?.junction_field).toBe(
+      "languages_code",
+    );
+
+    logger.info("✓ Key relations created correctly");
+  });
+
   test("Should have registered push-notification endpoints", async () => {
     const response = await dockerHttpRequest(
       "GET",

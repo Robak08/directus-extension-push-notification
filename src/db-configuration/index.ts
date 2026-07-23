@@ -1,6 +1,249 @@
 import { defineHook } from "@directus/extensions-sdk";
 import { readInnerFile } from "../utils/files.js";
 
+type DirectusStateCollection = {
+  collection: string;
+  meta?: Record<string, unknown>;
+  schema?: Record<string, unknown> | null;
+};
+
+type DirectusStateField = {
+  collection: string;
+  field: string;
+  type: string;
+  meta?: Record<string, unknown>;
+  schema?: {
+    foreign_key_table?: string | null;
+    [key: string]: unknown;
+  } | null;
+};
+
+type DirectusStateRelation = {
+  collection: string;
+  field: string;
+  related_collection: string;
+  schema?: {
+    constraint_name?: string | null;
+    [key: string]: unknown;
+  } | null;
+  meta?: Record<string, unknown>;
+};
+
+type RelationsServiceLike = {
+  createOne: (data: DirectusStateRelation) => Promise<unknown>;
+};
+
+type DatabaseLike = {
+  select: (columns?: string | string[]) => {
+    from: (table: string) => {
+      where: (criteria: Record<string, string>) => {
+        first: () => Promise<unknown>;
+      };
+    };
+  };
+};
+
+/**
+ * Sort collections so FK targets are created before dependents.
+ * Falls back to the order defined in directus-state.json as tiebreaker.
+ */
+export function sortCollectionsByDependency(
+  collections: DirectusStateCollection[],
+  fields: DirectusStateField[],
+): DirectusStateCollection[] {
+  const customCollections = new Set(collections.map((c) => c.collection));
+  const indexByName = new Map(
+    collections.map((c, index) => [c.collection, index]),
+  );
+  const dependencies = new Map<string, Set<string>>();
+
+  for (const collection of collections) {
+    dependencies.set(collection.collection, new Set());
+  }
+
+  for (const field of fields) {
+    const target = field.schema?.foreign_key_table;
+    if (!target || !customCollections.has(target)) continue;
+    if (field.collection === target) continue;
+    dependencies.get(field.collection)?.add(target);
+  }
+
+  const inDegree = new Map<string, number>();
+  const dependents = new Map<string, Set<string>>();
+
+  for (const collection of collections) {
+    inDegree.set(collection.collection, 0);
+    dependents.set(collection.collection, new Set());
+  }
+
+  for (const [collection, deps] of dependencies) {
+    inDegree.set(collection, deps.size);
+    for (const dep of deps) {
+      dependents.get(dep)?.add(collection);
+    }
+  }
+
+  const queue = collections
+    .filter((c) => (inDegree.get(c.collection) ?? 0) === 0)
+    .sort(
+      (a, b) =>
+        (indexByName.get(a.collection) ?? 0) -
+        (indexByName.get(b.collection) ?? 0),
+    );
+
+  const sorted: DirectusStateCollection[] = [];
+
+  while (queue.length > 0) {
+    const current = queue.shift()!;
+    sorted.push(current);
+
+    const next = Array.from(dependents.get(current.collection) ?? []).sort(
+      (a, b) => (indexByName.get(a) ?? 0) - (indexByName.get(b) ?? 0),
+    );
+
+    for (const dependent of next) {
+      const degree = (inDegree.get(dependent) ?? 1) - 1;
+      inDegree.set(dependent, degree);
+      if (degree === 0) {
+        const item = collections.find((c) => c.collection === dependent);
+        if (item) queue.push(item);
+      }
+    }
+
+    queue.sort(
+      (a, b) =>
+        (indexByName.get(a.collection) ?? 0) -
+        (indexByName.get(b.collection) ?? 0),
+    );
+  }
+
+  if (sorted.length !== collections.length) {
+    const sortedNames = new Set(sorted.map((c) => c.collection));
+    for (const collection of collections) {
+      if (!sortedNames.has(collection.collection)) {
+        sorted.push(collection);
+      }
+    }
+  }
+
+  return sorted;
+}
+
+export async function relationExists(
+  database: DatabaseLike,
+  collection: string,
+  field: string,
+): Promise<boolean> {
+  const row = await database
+    .select("id")
+    .from("directus_relations")
+    .where({
+      many_collection: collection,
+      many_field: field,
+    })
+    .first();
+
+  return Boolean(row);
+}
+
+export function prepareRelationData(
+  relation: DirectusStateRelation,
+): DirectusStateRelation {
+  const relationData = { ...relation };
+  if (relationData.schema?.constraint_name === null) {
+    const { constraint_name: _removed, ...schema } = relationData.schema;
+    relationData.schema = schema;
+  }
+  return relationData;
+}
+
+export async function ensureRelations(
+  database: DatabaseLike,
+  relationsService: RelationsServiceLike,
+  relations: DirectusStateRelation[],
+  logger: {
+    debug: (msg: string) => void;
+    info: (msg: string) => void;
+    error: (msg: string) => void;
+  },
+): Promise<{ created: number; failed: string[] }> {
+  let created = 0;
+  const failed: string[] = [];
+
+  for (const relation of relations) {
+    const relationKey = `${relation.collection}.${relation.field}`;
+
+    try {
+      const exists = await relationExists(
+        database,
+        relation.collection,
+        relation.field,
+      );
+
+      if (exists) {
+        logger.debug(
+          `[DB Configuration] Relation '${relationKey}' already exists, skipping`,
+        );
+        continue;
+      }
+
+      logger.debug(
+        `[DB Configuration] Creating relation '${relationKey}' -> ${relation.related_collection}`,
+      );
+
+      await relationsService.createOne(prepareRelationData(relation));
+      created++;
+      logger.info(
+        `[DB Configuration] Relation '${relationKey}' created successfully`,
+      );
+    } catch (error: unknown) {
+      const err = error as { message?: string; code?: string; stack?: string };
+
+      if (
+        err?.message &&
+        (err.message.includes("already exists") ||
+          err.message.includes("duplicate"))
+      ) {
+        logger.debug(`[DB Configuration] Relation '${relationKey}' already exists`);
+        continue;
+      }
+
+      failed.push(`${relationKey} -> ${relation.related_collection}`);
+      logger.error(
+        `[DB Configuration] FAILED to create relation '${relationKey}' -> ${relation.related_collection}`,
+      );
+      logger.error(`[DB Configuration] Error message: ${err?.message}`);
+      logger.error(`[DB Configuration] Error code: ${err?.code}`);
+      if (err?.stack) {
+        logger.error(`[DB Configuration] Stack trace: ${err.stack}`);
+      }
+    }
+  }
+
+  return { created, failed };
+}
+
+export async function validateRelations(
+  database: DatabaseLike,
+  relations: DirectusStateRelation[],
+): Promise<string[]> {
+  const missing: string[] = [];
+
+  for (const relation of relations) {
+    const exists = await relationExists(
+      database,
+      relation.collection,
+      relation.field,
+    );
+
+    if (!exists) {
+      missing.push(`${relation.collection}.${relation.field}`);
+    }
+  }
+
+  return missing;
+}
+
 export default defineHook(
   ({ init }, { services, database, getSchema, logger }) => {
     const { CollectionsService, FieldsService, RelationsService } = services;
@@ -17,6 +260,7 @@ export default defineHook(
       let collectionsCreated = 0;
       let fieldsCreated = 0;
       let relationsCreated = 0;
+      let failedRelations: string[] = [];
 
       const collections = directusState.collections
         ? Array.isArray(directusState.collections)
@@ -34,15 +278,17 @@ export default defineHook(
           : [directusState.relations]
         : [];
 
+      const sortedCollections = sortCollectionsByDependency(collections, fields);
+
       // STEP 1: Create collections WITH their fields in a single call
       // This prevents Directus from auto-creating a basic 'id' field
-      if (collections.length > 0) {
+      if (sortedCollections.length > 0) {
         const collectionsService = new CollectionsService({
           knex: database,
           schema: await getSchema(),
         });
 
-        for (const collection of collections) {
+        for (const collection of sortedCollections) {
           try {
             await collectionsService.readOne(collection.collection);
             logger.info(
@@ -51,7 +297,7 @@ export default defineHook(
           } catch (e: unknown) {
             // Get all fields for this collection
             const collectionFields = fields.filter(
-              (f: Record<string, unknown>) =>
+              (f: DirectusStateField) =>
                 f.collection === collection.collection,
             );
 
@@ -66,7 +312,7 @@ export default defineHook(
                 meta: collection.meta,
                 schema: collection.schema || null,
                 fields: collectionFields.map(
-                  (field: Record<string, unknown>) => {
+                  (field: DirectusStateField) => {
                     const fieldData: Record<string, unknown> = {
                       field: field.field,
                       type: field.type,
@@ -171,9 +417,8 @@ export default defineHook(
         }
       }
 
-      // STEP 3: Create relations
+      // STEP 3: Create or repair relations
       if (relations.length > 0) {
-        // Refresh schema again before relations
         const updatedSchema = await getSchema({ database: database });
 
         const relationsService = new RelationsService({
@@ -181,52 +426,38 @@ export default defineHook(
           schema: updatedSchema,
         });
 
-        for (const relation of relations) {
-          try {
-            logger.debug(
-              `[DB Configuration] Creating relation '${relation.collection}.${relation.field}' -> ${relation.related_collection}`,
-            );
-            
-            // Remove constraint_name if null to avoid conflicts
-            const relationData = { ...relation };
-            if (relationData.schema?.constraint_name === null) {
-              delete relationData.schema.constraint_name;
-            }
-            
-            await relationsService.createOne(relationData);
-            relationsCreated++;
-            logger.info(
-              `[DB Configuration] Relation '${relation.collection}.${relation.field}' created successfully`,
-            );
-          } catch (e: unknown) {
-            const error = e as { message?: string; code?: string; stack?: string };
-            if (
-              error?.message &&
-              (error.message.includes("already exists") ||
-                error.message.includes("duplicate"))
-            ) {
-              logger.debug(
-                `[DB Configuration] Relation '${relation.collection}.${relation.field}' already exists`,
-              );
-            } else {
-              logger.error(
-                `[DB Configuration] FAILED to create relation '${relation.collection}.${relation.field}' -> ${relation.related_collection}`,
-              );
-              logger.error(`[DB Configuration] Error message: ${error?.message}`);
-              logger.error(`[DB Configuration] Error code: ${error?.code}`);
-              if (error?.stack) {
-                logger.error(`[DB Configuration] Stack trace: ${error.stack}`);
-              }
-              // Não fazer throw - continuar com outras relações
-            }
-          }
-        }
+        const relationResult = await ensureRelations(
+          database,
+          relationsService as unknown as RelationsServiceLike,
+          relations,
+          logger,
+        );
+        relationsCreated = relationResult.created;
+        failedRelations = relationResult.failed;
 
         if (relationsCreated > 0) {
           logger.info(
             `[DB Configuration] Created ${relationsCreated} relation(s)`,
           );
         }
+
+        const missingRelations = await validateRelations(database, relations);
+
+        if (missingRelations.length > 0) {
+          logger.error(
+            `[DB Configuration] Missing ${missingRelations.length} relation(s) after apply: ${missingRelations.join(", ")}`,
+          );
+        } else {
+          logger.info(
+            `[DB Configuration] All ${relations.length} expected relation(s) are present`,
+          );
+        }
+      }
+
+      if (failedRelations.length > 0) {
+        logger.error(
+          `[DB Configuration] Failed to create ${failedRelations.length} relation(s): ${failedRelations.join("; ")}`,
+        );
       }
 
       // STEP 4: Populate languages collection with default languages
